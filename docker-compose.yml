@@ -1,24 +1,34 @@
+version: '3.8'
+
 services:
   mongodb:
     image: mongo:7
     container_name: mongo_fullstack
     ports:
-    - "27019:27017"
+      - "27019:27017"
     volumes:
       - mongo_data:/data/db
+    networks:
+      - rede_faculdade
 
   mysql:
     image: mysql:8
     container_name: mysql_fullstack
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: loja_de_carros
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     ports:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    networks:
+      - rede_faculdade
 
 volumes:
   mongo_data:
   mysql_data:
+
+networks:
+  rede_faculdade:
+    driver: bridge
